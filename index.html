@@ -1,38 +1,2122 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" data-theme="fantasia">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Una página sencilla para publicar y compartir contenido.">
-  <title>Mi página</title>
-  <style>
-    body {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 2rem;
-      background: #f7f7f7;
-      color: #222;
-      font: 1rem/1.6 system-ui, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1311">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CREABLE Lectura">
+    <title>CREABLE — Tracker de Lectura & Pomodoro</title>
+    <style>
+        /* ==========================================================
+           1. VARIABLES DE MARCA & 5 TEMAS POR TIPO DE LECTOR
+           ========================================================== */
+        :root {
+            --brand-orange-start: #ff9a00;
+            --brand-orange-end: #e65100;
+            --radius-xl: 24px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.14);
+            --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.14);
+            --transition-theme: background-color 0.4s ease, color 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
 
-    main {
-      padding: 2rem;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
-    }
+        /* Tema 1: Fantasía (Esmeralda profundo / obsidiana + oro antiguo) */
+        [data-theme="fantasia"] {
+            --bg-main: #0b1311;
+            --bg-gradient: radial-gradient(circle at 20% 0%, rgba(212, 168, 79, 0.12), transparent 45%),
+                           radial-gradient(circle at 90% 80%, rgba(16, 120, 88, 0.18), transparent 45%);
+            --bg-pattern: none;
+            --bg-card: rgba(18, 29, 26, 0.86);
+            --bg-elevated: #1b2c27;
+            --bg-input: #0e1815;
+            --border-subtle: rgba(212, 168, 79, 0.18);
+            --border-strong: rgba(212, 168, 79, 0.38);
+            --text-primary: #f5f0e6;
+            --text-secondary: #b9c4be;
+            --text-muted: #7f9188;
+            --accent: #d4a84f;
+            --accent-alt: #b8872e;
+            --accent-hover: #e5bc66;
+            --accent-soft: rgba(212, 168, 79, 0.14);
+            --accent-glow: rgba(212, 168, 79, 0.32);
+            --accent-contrast: #12100a;
+            --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.48);
+        }
 
-    @media (max-width: 600px) {
-      body { padding: 1rem; }
-      main { padding: 1.25rem; }
-    }
-  </style>
+        /* Tema 2: Manga (Carbón tinta de alto contraste + carmesí/bermellón + halftone sutil) */
+        [data-theme="manga"] {
+            --bg-main: #101012;
+            --bg-gradient: radial-gradient(circle at 80% 5%, rgba(230, 57, 70, 0.12), transparent 40%),
+                           radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.04), transparent 35%);
+            --bg-pattern: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            --bg-card: rgba(24, 24, 28, 0.92);
+            --bg-elevated: #232329;
+            --bg-input: #141417;
+            --border-subtle: rgba(255, 255, 255, 0.11);
+            --border-strong: rgba(230, 57, 70, 0.45);
+            --text-primary: #fafafa;
+            --text-secondary: #c4c4cc;
+            --text-muted: #84848e;
+            --accent: #e63946;
+            --accent-alt: #c92a37;
+            --accent-hover: #ff4d5a;
+            --accent-soft: rgba(230, 57, 70, 0.16);
+            --accent-glow: rgba(230, 57, 70, 0.36);
+            --accent-contrast: #ffffff;
+            --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.58);
+        }
+
+        /* Tema 3: Paisajes (Azul crepúsculo brumoso / pizarra + verde salvia) */
+        [data-theme="paisajes"] {
+            --bg-main: #0f1720;
+            --bg-gradient: radial-gradient(circle at 15% 0%, rgba(126, 179, 152, 0.15), transparent 48%),
+                           radial-gradient(circle at 85% 95%, rgba(96, 145, 184, 0.16), transparent 45%);
+            --bg-pattern: none;
+            --bg-card: rgba(22, 34, 46, 0.85);
+            --bg-elevated: #203244;
+            --bg-input: #111c27;
+            --border-subtle: rgba(143, 191, 166, 0.18);
+            --border-strong: rgba(143, 191, 166, 0.4);
+            --text-primary: #eef4f7;
+            --text-secondary: #adc0cc;
+            --text-muted: #768fa0;
+            --accent: #7ec4a5;
+            --accent-alt: #5ba486;
+            --accent-hover: #96d4b8;
+            --accent-soft: rgba(126, 196, 165, 0.15);
+            --accent-glow: rgba(126, 196, 165, 0.3);
+            --accent-contrast: #0b1914;
+            --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.42);
+        }
+
+        /* Tema 4: Animales en la naturaleza graciosos (Oliva cálido / terracota / ámbar) */
+        [data-theme="animales"] {
+            --bg-main: #181611;
+            --bg-gradient: radial-gradient(circle at 25% 5%, rgba(224, 142, 79, 0.14), transparent 45%),
+                           radial-gradient(circle at 85% 85%, rgba(139, 157, 102, 0.15), transparent 45%);
+            --bg-pattern: none;
+            --bg-card: rgba(34, 31, 24, 0.88);
+            --bg-elevated: #2e2a1f;
+            --bg-input: #1c1913;
+            --border-subtle: rgba(224, 142, 79, 0.2);
+            --border-strong: rgba(224, 142, 79, 0.44);
+            --text-primary: #faf3e6;
+            --text-secondary: #cdc2ae;
+            --text-muted: #988c76;
+            --accent: #e59852;
+            --accent-alt: #c77634;
+            --accent-hover: #f2aa68;
+            --accent-soft: rgba(229, 152, 82, 0.16);
+            --accent-glow: rgba(229, 152, 82, 0.32);
+            --accent-contrast: #1a1209;
+            --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Tema 5: Harry Potter (Borgoña biblioteca de Hogwarts / azul medianoche + latón dorado) */
+        [data-theme="harrypotter"] {
+            --bg-main: #160c12;
+            --bg-gradient: radial-gradient(circle at 20% 0%, rgba(138, 28, 46, 0.28), transparent 48%),
+                           radial-gradient(circle at 85% 85%, rgba(21, 35, 66, 0.42), transparent 50%),
+                           radial-gradient(circle at 50% 45%, rgba(226, 179, 77, 0.06), transparent 55%);
+            --bg-pattern: none;
+            --bg-card: rgba(34, 18, 27, 0.86);
+            --bg-elevated: #2e1925;
+            --bg-input: #1b0e15;
+            --border-subtle: rgba(226, 179, 77, 0.22);
+            --border-strong: rgba(226, 179, 77, 0.46);
+            --text-primary: #fbf4e4;
+            --text-secondary: #d4c4b2;
+            --text-muted: #9c8676;
+            --accent: #e2b34d;
+            --accent-alt: #b88928;
+            --accent-hover: #f0c76b;
+            --accent-soft: rgba(226, 179, 77, 0.15);
+            --accent-glow: rgba(226, 179, 77, 0.36);
+            --accent-contrast: #1b1106;
+            --shadow-card: 0 14px 38px rgba(0, 0, 0, 0.55);
+        }
+
+        /* ==========================================================
+           2. RESET GLOBAL & LAYOUT FLUIDO MOBILE-FIRST
+           ========================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-main);
+            background-image: var(--bg-gradient), var(--bg-pattern);
+            background-size: 100% 100%, 16px 16px;
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: var(--transition-theme);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: calc(16px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* ==========================================================
+           3. HEADER HORIZONTAL ARMONIOSO (LOGO CREABLE IZQUIERDA + LETRAS DERECHA)
+           ========================================================== */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 2px 4px;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        /* Contenedor cuadrado con recorte para mostrar SOLO el hexágono de LOGO CREABLE_2.png */
+        .brand-icon-crop {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .brand-icon-crop img {
+            width: 100%;
+            height: 132%;
+            object-fit: cover;
+            object-position: center 4%;
+            display: block;
+            transform: translateY(-2%);
+        }
+
+        .brand-icon-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-text-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.05;
+        }
+
+        .brand-wordmark {
+            font-size: 1.38rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            background: linear-gradient(135deg, var(--brand-orange-start), var(--brand-orange-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            user-select: none;
+        }
+
+        .brand-tagline {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid var(--border-strong);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: var(--transition-theme);
+        }
+
+        /* ==========================================================
+           4. BLOQUE DE USUARIO + RUEDITA DE TEMAS ARRIBA DEL NOMBRE
+           ========================================================== */
+        .user-bar {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 2px 4px 0;
+        }
+
+        .user-identity {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .theme-wheel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px 5px 8px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .theme-wheel-btn:hover,
+        .theme-wheel-btn:active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .theme-wheel-btn svg {
+            transition: transform 0.4s ease;
+            color: var(--accent);
+        }
+
+        .theme-wheel-btn:hover svg {
+            transform: rotate(65deg);
+        }
+
+        .greeting-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .greeting-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-edit-name {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-edit-name:hover,
+        .btn-edit-name:active {
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .active-theme-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding-bottom: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================
+           5. TARJETAS BASE (Glassmorphism sutil y aireado)
+           ========================================================== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: var(--transition-theme);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            padding: 0 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* ==========================================================
+           6. BANNER DE FRASE LITERARIA ARRIBA (INTERACTIVA)
+           ========================================================== */
+        .quote-card {
+            padding: 16px 18px;
+            gap: 10px;
+            border-color: var(--border-subtle);
+            position: relative;
+        }
+
+        .quote-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .quote-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-refresh-quote {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-refresh-quote:hover,
+        .btn-refresh-quote:active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .btn-refresh-quote:active {
+            transform: scale(0.96);
+        }
+
+        .quote-text {
+            font-size: 0.92rem;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.48;
+            transition: opacity 0.2s ease;
+        }
+
+        .quote-author {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-align: right;
+            transition: opacity 0.2s ease;
+        }
+
+        /* ==========================================================
+           7. POMODORO TIMER & AUDIO AMBIENTE
+           ========================================================== */
+        .mode-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--bg-input);
+            padding: 5px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mode-btn {
+            min-height: 44px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--bg-elevated);
+            color: var(--accent);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+        }
+
+        .preset-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preset-chip {
+            min-height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .preset-chip.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .timer-ring-wrap {
+            position: relative;
+            width: 212px;
+            height: 212px;
+            margin: 2px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-ring-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-ring-bg {
+            fill: none;
+            stroke: var(--border-subtle);
+            stroke-width: 8;
+        }
+
+        .timer-ring-progress {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 8;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+            transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease;
+        }
+
+        .timer-center {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            color: var(--text-primary);
+        }
+
+        .timer-status {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .timer-controls {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+        }
+
+        .btn {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            padding: 0 18px;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+            color: var(--accent-contrast);
+            font-weight: 700;
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border-color: var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-strong);
+        }
+
+        .btn-rain {
+            width: 100%;
+            min-height: 44px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+        }
+
+        .btn-rain.active {
+            background: var(--accent-soft);
+            border-color: var(--border-strong);
+            color: var(--accent);
+        }
+
+        /* ==========================================================
+           8. TRACKER DEL LIBRO ACTUAL
+           ========================================================== */
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 44px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            padding: 10px 12px;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            outline: none;
+            color-scheme: dark;
+            transition: border-color 0.18s ease;
+        }
+
+        .text-input:focus {
+            border-color: var(--accent);
+        }
+
+        .text-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .progress-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-header strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-alt), var(--accent-hover));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .reading-time-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .reading-time-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .reading-time-label {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .reading-time-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .quick-time-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .btn-time-adjust {
+            min-height: 44px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-time-adjust:hover,
+        .btn-time-adjust:active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .btn-time-adjust.minus:hover,
+        .btn-time-adjust.minus:active {
+            border-color: var(--danger);
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+
+        .btn-finish {
+            width: 100%;
+            min-height: 46px;
+            background: var(--success-soft);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+        }
+
+        .btn-finish:hover,
+        .btn-finish:active {
+            background: rgba(16, 185, 129, 0.22);
+        }
+
+        /* ==========================================================
+           9. BIBLIOTECA DE LIBROS TERMINADOS
+           ========================================================== */
+        .finished-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .finished-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+
+        .finished-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .finished-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .finished-author {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .finished-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .finished-time-highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .btn-delete {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-delete:hover,
+        .btn-delete:active {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding: 16px 10px;
+            border: 1px dashed var(--border-subtle);
+            border-radius: var(--radius-md);
+        }
+
+        /* ==========================================================
+           10. FOOTER
+           ========================================================== */
+        .app-footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding: 8px 0 6px;
+        }
+
+        .app-footer strong {
+            background: linear-gradient(135deg, var(--brand-orange-start), var(--brand-orange-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        /* ==========================================================
+           11. MODALES (ONBOARDING NOMBRE + SELECTOR DE TEMAS)
+           ========================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 8, 10, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 390px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-xl);
+            padding: 26px 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+        }
+
+        .modal-header-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .modal-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: -6px;
+        }
+
+        .modal-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .modal-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-form .btn-primary {
+            width: 100%;
+        }
+
+        /* Lista de los 5 temas */
+        .theme-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .theme-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+        }
+
+        .theme-option:hover,
+        .theme-option:active {
+            border-color: var(--accent);
+            transform: scale(0.99);
+        }
+
+        .theme-option.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .theme-swatch {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .theme-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .theme-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .theme-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .theme-check {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0;
+        }
+
+        .theme-option.active .theme-check {
+            opacity: 1;
+        }
+
+        /* ==========================================================
+           12. TOAST DE NOTIFICACIONES
+           ========================================================== */
+        .toast {
+            position: fixed;
+            bottom: calc(20px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 1000;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 360px) {
+            .brand-wordmark {
+                font-size: 1.18rem;
+                letter-spacing: 0.16em;
+            }
+            .timer-ring-wrap {
+                width: 186px;
+                height: 186px;
+            }
+            .timer-display {
+                font-size: 2.55rem;
+            }
+            .two-col-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main>
-    <h1>Mi página</h1>
-    <p>Esta página está publicada con GitHub Pages.</p>
-    <p>Reemplaza este texto por el contenido que quieras compartir.</p>
-  </main>
+    <!-- ======================================================
+         MODAL DE ONBOARDING (Solo se muestra la primera vez)
+         ====================================================== -->
+    <div class="modal-overlay" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+        <div class="modal-card">
+            <div class="brand-lockup">
+                <div class="brand-icon-crop">
+                    <img src="LOGO CREABLE_2.png" alt="CREABLE" id="modalLogoImg">
+                    <div class="brand-icon-fallback" id="modalLogoFallback">
+                        <svg width="46" height="46" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="creableGradModal" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FF9A00"/>
+                                    <stop offset="100%" stop-color="#E65100"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 6L88 28V72L50 94L12 72V28L50 6Z" stroke="url(#creableGradModal)" stroke-width="5.5" stroke-linejoin="round"/>
+                            <path d="M50 6L30 48L50 94M50 6L70 48L50 94M12 28L70 48L88 72M88 28L30 48L12 72" stroke="url(#creableGradModal)" stroke-width="3.6" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="brand-text-group" style="text-align:left;">
+                    <span class="brand-wordmark">CREABLE</span>
+                    <span class="brand-tagline">Tracker de lectura</span>
+                </div>
+            </div>
+            <h2 class="modal-title" id="onboardingTitle">¡Bienvenido/a a tu señalador inteligente!</h2>
+            <p class="modal-subtitle">Decinos tu nombre para personalizar tu espacio. Solo te lo pedimos una vez.</p>
+            <form class="modal-form" id="onboardingForm">
+                <input type="text" id="onboardingNameInput" class="text-input" placeholder="¿Cómo te llamás?" maxlength="28" autocomplete="given-name" required>
+                <button type="submit" class="btn btn-primary">Empezar a leer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================
+         MODAL SELECTOR DE TEMAS (5 VARIANTES)
+         ====================================================== -->
+    <div class="modal-overlay" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+        <div class="modal-card" style="text-align:left;">
+            <div class="modal-header-row">
+                <div>
+                    <h2 class="modal-title" id="themeModalTitle">Elegí tu ambiente</h2>
+                    <p class="modal-subtitle" style="margin-top:2px;">Cambiá el estilo y las frases según lo que estés leyendo.</p>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeThemeModalBtn" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="theme-list" id="themeList"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- ==================================================
+             1. HEADER HORIZONTAL (LOGO IZQUIERDA + LETRAS DERECHA)
+             ================================================== -->
+        <header class="app-header">
+            <div class="brand-lockup">
+                <div class="brand-icon-crop">
+                    <img src="LOGO CREABLE_2.png" alt="CREABLE" id="headerLogoImg">
+                    <div class="brand-icon-fallback" id="headerLogoFallback">
+                        <svg width="46" height="46" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="creableGradHeader" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FF9A00"/>
+                                    <stop offset="100%" stop-color="#E65100"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 6L88 28V72L50 94L12 72V28L50 6Z" stroke="url(#creableGradHeader)" stroke-width="5.5" stroke-linejoin="round"/>
+                            <path d="M50 6L30 48L50 94M50 6L70 48L50 94M12 28L70 48L88 72M88 28L30 48L12 72" stroke="url(#creableGradHeader)" stroke-width="3.6" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="brand-text-group">
+                    <span class="brand-wordmark">CREABLE</span>
+                    <span class="brand-tagline">Tracker de lectura</span>
+                </div>
+            </div>
+            <div class="streak-badge" title="Racha de lectura">
+                🔥 <span id="streakText">1 día</span>
+            </div>
+        </header>
+
+        <!-- ==================================================
+             2. RUEDITA DE TEMAS ARRIBA DEL NOMBRE DE USUARIO
+             ================================================== -->
+        <div class="user-bar">
+            <div class="user-identity">
+                <button type="button" class="theme-wheel-btn" id="openThemeModalBtn" aria-label="Cambiar tema de lectura">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span id="themeBtnLabel">Tema: Fantasía</span>
+                </button>
+                <div class="greeting-row">
+                    <span class="greeting-text" id="greetingText">Hola 👋</span>
+                    <button type="button" class="btn-edit-name" id="editNameBtn" title="Cambiar nombre" aria-label="Cambiar nombre">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <span class="active-theme-pill" id="activeThemePill">🐉 Fantasía</span>
+        </div>
+
+        <!-- ==================================================
+             3. BANNER DE FRASE ARRIBA (CON BOTÓN PARA CAMBIARLA)
+             ================================================== -->
+        <section class="card quote-card" aria-label="Frase literaria">
+            <div class="quote-top-row">
+                <span class="quote-label" id="quoteLabel">✨ Frase del momento</span>
+                <button type="button" class="btn-refresh-quote" id="refreshQuoteBtn" aria-label="Ver otra frase">
+                    Otra frase ↻
+                </button>
+            </div>
+            <p class="quote-text" id="quoteText"></p>
+            <span class="quote-author" id="quoteAuthor"></span>
+        </section>
+
+        <!-- ==================================================
+             4. TEMPORIZADOR POMODORO & LLUVIA
+             ================================================== -->
+        <section class="card" aria-label="Temporizador Pomodoro">
+            <div class="mode-toggle" role="tablist">
+                <button type="button" class="mode-btn active" data-mode="read" role="tab" aria-selected="true">Lectura</button>
+                <button type="button" class="mode-btn" data-mode="break" role="tab" aria-selected="false">Descanso</button>
+            </div>
+
+            <div class="preset-row" id="presetRow"></div>
+
+            <div class="timer-ring-wrap">
+                <svg class="timer-ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="timer-ring-bg" cx="110" cy="110" r="98"></circle>
+                    <circle class="timer-ring-progress" id="timerRingProgress" cx="110" cy="110" r="98"></circle>
+                </svg>
+                <div class="timer-center">
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="timer-status" id="timerStatus">Listo para leer</div>
+                </div>
+            </div>
+
+            <div class="timer-controls">
+                <button type="button" class="btn btn-primary" id="startPauseBtn">▶ Empezar</button>
+                <button type="button" class="btn btn-secondary" id="resetBtn" title="Reiniciar" aria-label="Reiniciar">↺</button>
+            </div>
+
+            <button type="button" class="btn btn-rain" id="rainToggleBtn">🌧️ Sonido de lluvia: OFF</button>
+        </section>
+
+        <!-- ==================================================
+             5. LIBRO ACTUAL + TIEMPO DE LECTURA
+             ================================================== -->
+        <section class="card" aria-label="Libro actual">
+            <div class="card-header">
+                <h2 class="card-title">📖 Libro actual</h2>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label class="input-label" for="bookTitle">Título del libro</label>
+                    <input type="text" id="bookTitle" class="text-input" placeholder="Ej: El nombre del viento">
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="input-group">
+                        <label class="input-label" for="bookAuthor">Autor/a</label>
+                        <input type="text" id="bookAuthor" class="text-input" placeholder="Ej: Patrick Rothfuss">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="bookStartDate">Fecha de inicio</label>
+                        <input type="date" id="bookStartDate" class="text-input">
+                    </div>
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="input-group">
+                        <label class="input-label" for="currentPage">Página actual</label>
+                        <input type="number" id="currentPage" class="text-input" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="totalPages">Total de páginas</label>
+                        <input type="number" id="totalPages" class="text-input" min="1" value="300">
+                    </div>
+                </div>
+
+                <div class="progress-wrap">
+                    <div class="progress-header">
+                        <span>Progreso</span>
+                        <strong id="progressPercent">0% leído</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="reading-time-box">
+                    <div class="reading-time-header">
+                        <span class="reading-time-label">⏱ Tiempo total leyendo este libro</span>
+                        <span class="reading-time-value" id="bookTimeDisplay">0m</span>
+                    </div>
+                    <div class="quick-time-grid">
+                        <button type="button" class="btn-time-adjust" id="add15Btn">+15m</button>
+                        <button type="button" class="btn-time-adjust" id="add30Btn">+30m</button>
+                        <button type="button" class="btn-time-adjust minus" id="sub15Btn">-15m</button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-finish" id="finishBookBtn">✓ Terminar libro</button>
+            </div>
+        </section>
+
+        <!-- ==================================================
+             6. BIBLIOTECA DE LIBROS TERMINADOS
+             ================================================== -->
+        <section class="card" aria-label="Libros terminados">
+            <div class="card-header">
+                <h2 class="card-title">🏆 Libros terminados</h2>
+                <span class="badge-count" id="finishedCount">0</span>
+            </div>
+            <div class="finished-list" id="finishedList">
+                <div class="empty-state">Todavía no guardaste libros terminados. ¡A disfrutar la lectura!</div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            Hecho con ♥ por <strong>CREABLE</strong>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* ==========================================================
+           1. CONFIGURACIÓN DE LOS 5 TEMAS Y SUS FRASES
+           ========================================================== */
+        const THEMES = {
+            fantasia: {
+                id: 'fantasia',
+                name: 'Fantasía',
+                icon: '🐉',
+                metaColor: '#0b1311',
+                swatchBg: 'linear-gradient(135deg, #12332a, #d4a84f)',
+                desc: 'Esmeralda, obsidiana y oro antiguo',
+                quotes: [
+                    { text: '“Era el silencio de tres partes de un hombre que espera la muerte… o un buen capítulo.”', author: 'Inspirado en El nombre del viento' },
+                    { text: '“Las palabras son sombras pálidas de nombres olvidados. Cada página guarda un hechizo.”', author: 'Crónica de los lectores' },
+                    { text: '“Un lector vive mil vidas antes de morir. Aquel que nunca lee vive solo una.”', author: 'George R. R. Martin' },
+                    { text: '“No todos los que vagan están perdidos; muchos solo buscan el próximo reino en un libro.”', author: 'J. R. R. Tolkien (adapt.)' }
+                ]
+            },
+            manga: {
+                id: 'manga',
+                name: 'Manga',
+                icon: '⚡',
+                metaColor: '#101012',
+                swatchBg: 'linear-gradient(135deg, #1d1d22, #e63946)',
+                desc: 'Tinta oscura, carmesí y alto contraste',
+                quotes: [
+                    { text: '“Si no te gusta tu destino, no lo aceptes. En cambio, tené el coraje de leer un tomo más.”', author: 'Espíritu shōnen' },
+                    { text: '“El esfuerzo vence al talento cuando el talento no lee hasta las 3 de la mañana.”', author: 'Filosofía manga' },
+                    { text: '“Cada viñeta es un universo congelado en el tiempo esperando que pases la página.”', author: 'Club de lectura Manga' },
+                    { text: '“No importa qué tan difícil sea el arco actual: siempre hay un próximo capítulo.”', author: 'Sabiduría otaku' }
+                ]
+            },
+            paisajes: {
+                id: 'paisajes',
+                name: 'Paisajes',
+                icon: '🌿',
+                metaColor: '#0f1720',
+                swatchBg: 'linear-gradient(135deg, #1e3a4c, #7ec4a5)',
+                desc: 'Azul crepúsculo, bruma y verde salvia',
+                quotes: [
+                    { text: '“Leer es viajar sin hacer la valija, con vista a la montaña desde cualquier sillón.”', author: 'Cuaderno de viaje' },
+                    { text: '“En el bosque de los libros, cada historia abre un sendero nuevo.”', author: 'Reflexión de lectura' },
+                    { text: '“A veces el mejor destino del fin de semana es una ventana con lluvia y un buen capítulo.”', author: 'Anónimo' },
+                    { text: '“Que tu mente encuentre la misma paz leyendo que la que se siente frente al mar.”', author: 'Brújula literaria' }
+                ]
+            },
+            animales: {
+                id: 'animales',
+                name: 'Animales graciosos',
+                icon: '🦦',
+                metaColor: '#181611',
+                swatchBg: 'linear-gradient(135deg, #4b5333, #e59852)',
+                desc: 'Oliva cálido, terracota y humor salvaje',
+                quotes: [
+                    { text: '“Leer con la calma de un carpincho tomando sol en la laguna.”', author: 'Club del Carpincho Lector' },
+                    { text: '“Mi gato dice que este libro es cómodo… así que me senté en el piso a leer otro.”', author: 'Anónimo felino' },
+                    { text: '“Un mapache no se rinde ante un tacho cerrado; vos tampoco ante un capítulo largo.”', author: 'Sabiduría del bosque' },
+                    { text: '“Búho de noche, perezoso de día: el horario oficial del lector comprometido.”', author: 'Fauna literaria' }
+                ]
+            },
+            harrypotter: {
+                id: 'harrypotter',
+                name: 'Harry Potter',
+                icon: '🪄',
+                metaColor: '#160c12',
+                swatchBg: 'linear-gradient(135deg, #641626, #e2b34d)',
+                desc: 'Borgoña biblioteca, medianoche y latón',
+                quotes: [
+                    { text: '“Las palabras son, en mi no tan humilde opinión, nuestra más inagotable fuente de magia.”', author: 'Albus Dumbledore' },
+                    { text: '“Cuando tengas dudas, ve a la biblioteca.”', author: 'Hermione Granger' },
+                    { text: '“Siempre.”', author: 'Severus Snape' },
+                    { text: '“No sirve de nada habitar en los sueños y olvidarse de vivir… pero sí leer un capítulo más.”', author: 'Hogwarts (adapt.)' }
+                ]
+            }
+        };
+
+        /* ==========================================================
+           2. FALLBACK AUTOMÁTICO PARA EL LOGO PNG
+           ========================================================== */
+        function setupLogoFallback(imgId, fallbackId) {
+            const img = document.getElementById(imgId);
+            const fallback = document.getElementById(fallbackId);
+            if (!img || !fallback) return;
+
+            const showFallback = () => {
+                img.style.display = 'none';
+                fallback.style.display = 'flex';
+            };
+
+            img.addEventListener('error', showFallback);
+            if (img.complete && img.naturalWidth === 0) {
+                showFallback();
+            }
+        }
+
+        setupLogoFallback('headerLogoImg', 'headerLogoFallback');
+        setupLogoFallback('modalLogoImg', 'modalLogoFallback');
+
+        /* ==========================================================
+           3. ESTADO Y PERSISTENCIA (localStorage)
+           ========================================================== */
+        const USER_NAME_KEY = 'creable_user_name';
+        const THEME_KEY = 'creable_reader_theme';
+        const DATA_KEY = 'creable_reader_data_v2';
+
+        const todayISO = () => new Date().toISOString().slice(0, 10);
+
+        const defaultState = {
+            bookTitle: '',
+            bookAuthor: '',
+            bookStartDate: todayISO(),
+            currentPage: 0,
+            totalPages: 300,
+            bookSecondsRead: 0,
+            streak: 1,
+            lastReadDate: todayISO(),
+            finishedBooks: []
+        };
+
+        let state = loadState();
+        let activeThemeId = loadTheme();
+        let currentQuoteIndex = 0;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(DATA_KEY);
+                if (!raw) return { ...defaultState };
+                return { ...defaultState, ...JSON.parse(raw) };
+            } catch {
+                return { ...defaultState };
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(DATA_KEY, JSON.stringify(state));
+            } catch {
+                showToast('No se pudo guardar en este navegador');
+            }
+        }
+
+        function loadTheme() {
+            try {
+                const saved = localStorage.getItem(THEME_KEY);
+                return saved && THEMES[saved] ? saved : 'fantasia';
+            } catch {
+                return 'fantasia';
+            }
+        }
+
+        function applyTheme(themeId, notify = false) {
+            const theme = THEMES[themeId] || THEMES.fantasia;
+            activeThemeId = theme.id;
+            document.documentElement.setAttribute('data-theme', theme.id);
+
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) metaTheme.setAttribute('content', theme.metaColor);
+
+            try {
+                localStorage.setItem(THEME_KEY, theme.id);
+            } catch {
+                // ignore
+            }
+
+            document.getElementById('themeBtnLabel').textContent = `Tema: ${theme.name}`;
+            document.getElementById('activeThemePill').textContent = `${theme.icon} ${theme.name}`;
+            document.getElementById('quoteLabel').textContent = `${theme.icon} Frase de ${theme.name}`;
+
+            currentQuoteIndex = 0;
+            renderQuote(false);
+            renderThemeList();
+
+            if (notify) {
+                showToast(`Tema cambiado a ${theme.icon} ${theme.name}`);
+            }
+        }
+
+        function formatDuration(totalSecs) {
+            const secs = Math.max(0, Math.floor(totalSecs || 0));
+            const h = Math.floor(secs / 3600);
+            const m = Math.floor((secs % 3600) / 60);
+            if (h > 0) return `${h}h ${m}m`;
+            if (m > 0) return `${m}m`;
+            return '0m';
+        }
+
+        function formatDisplayDate(isoStr) {
+            if (!isoStr) return '';
+            const [y, m, d] = isoStr.split('-');
+            if (!y || !m || !d) return isoStr;
+            return `${d}/${m}/${y}`;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function updateStreak() {
+            const today = todayISO();
+            if (state.lastReadDate === today) return;
+
+            const prev = new Date(state.lastReadDate + 'T00:00:00');
+            const curr = new Date(today + 'T00:00:00');
+            const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+
+            state.streak = diffDays === 1 ? (state.streak || 0) + 1 : 1;
+            state.lastReadDate = today;
+            saveState();
+            renderGreeting();
+        }
+
+        /* ==========================================================
+           4. TOAST DE NOTIFICACIONES
+           ========================================================== */
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2400);
+        }
+
+        /* ==========================================================
+           5. SELECTOR DE TEMAS (MODAL)
+           ========================================================== */
+        const themeModal = document.getElementById('themeModal');
+        const themeListEl = document.getElementById('themeList');
+        const openThemeModalBtn = document.getElementById('openThemeModalBtn');
+        const closeThemeModalBtn = document.getElementById('closeThemeModalBtn');
+
+        function renderThemeList() {
+            themeListEl.innerHTML = Object.values(THEMES).map((t) => `
+                <button type="button" class="theme-option ${t.id === activeThemeId ? 'active' : ''}" data-theme-id="${t.id}">
+                    <span class="theme-swatch" style="background:${t.swatchBg};">${t.icon}</span>
+                    <span class="theme-info">
+                        <span class="theme-name">${escapeHtml(t.name)}</span>
+                        <span class="theme-desc">${escapeHtml(t.desc)}</span>
+                    </span>
+                    <span class="theme-check">✓</span>
+                </button>
+            `).join('');
+
+            themeListEl.querySelectorAll('.theme-option').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    applyTheme(btn.dataset.themeId, true);
+                    themeModal.classList.remove('show');
+                });
+            });
+        }
+
+        openThemeModalBtn.addEventListener('click', () => {
+            renderThemeList();
+            themeModal.classList.add('show');
+        });
+
+        closeThemeModalBtn.addEventListener('click', () => {
+            themeModal.classList.remove('show');
+        });
+
+        themeModal.addEventListener('click', (e) => {
+            if (e.target === themeModal) themeModal.classList.remove('show');
+        });
+
+        /* ==========================================================
+           6. ONBOARDING ÚNICA VEZ & SALUDO
+           ========================================================== */
+        const onboardingModal = document.getElementById('onboardingModal');
+        const onboardingForm = document.getElementById('onboardingForm');
+        const onboardingNameInput = document.getElementById('onboardingNameInput');
+        const greetingText = document.getElementById('greetingText');
+        const streakText = document.getElementById('streakText');
+        const editNameBtn = document.getElementById('editNameBtn');
+
+        function getUserName() {
+            try {
+                return (localStorage.getItem(USER_NAME_KEY) || '').trim();
+            } catch {
+                return '';
+            }
+        }
+
+        function setUserName(name) {
+            try {
+                localStorage.setItem(USER_NAME_KEY, name.trim());
+            } catch {
+                // ignore
+            }
+        }
+
+        function renderGreeting() {
+            const name = getUserName();
+            greetingText.textContent = name ? `Hola, ${name}` : 'Hola 👋';
+            const s = state.streak || 1;
+            streakText.textContent = s === 1 ? '1 día' : `${s} días`;
+        }
+
+        function checkOnboarding() {
+            if (!getUserName()) {
+                onboardingModal.classList.add('show');
+                setTimeout(() => onboardingNameInput.focus(), 150);
+            }
+        }
+
+        onboardingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = onboardingNameInput.value.trim();
+            if (!val) return;
+            setUserName(val);
+            onboardingModal.classList.remove('show');
+            renderGreeting();
+            showToast(`¡Bienvenido/a, ${val}!`);
+        });
+
+        editNameBtn.addEventListener('click', () => {
+            onboardingNameInput.value = getUserName();
+            onboardingModal.classList.add('show');
+            setTimeout(() => onboardingNameInput.focus(), 120);
+        });
+
+        /* ==========================================================
+           7. FRASES LITERARIAS DINÁMICAS POR TEMA
+           ========================================================== */
+        const quoteTextEl = document.getElementById('quoteText');
+        const quoteAuthorEl = document.getElementById('quoteAuthor');
+        const refreshQuoteBtn = document.getElementById('refreshQuoteBtn');
+
+        function renderQuote(next = false) {
+            const theme = THEMES[activeThemeId] || THEMES.fantasia;
+            const list = theme.quotes;
+            if (next) {
+                currentQuoteIndex = (currentQuoteIndex + 1) % list.length;
+            }
+            const q = list[currentQuoteIndex % list.length];
+            quoteTextEl.style.opacity = '0';
+            quoteAuthorEl.style.opacity = '0';
+            setTimeout(() => {
+                quoteTextEl.textContent = q.text;
+                quoteAuthorEl.textContent = `— ${q.author}`;
+                quoteTextEl.style.opacity = '1';
+                quoteAuthorEl.style.opacity = '1';
+            }, 140);
+        }
+
+        refreshQuoteBtn.addEventListener('click', () => renderQuote(true));
+
+        /* ==========================================================
+           8. AUDIO (WEB AUDIO API: CAMPANA + LLUVIA SINTÉTICA)
+           ========================================================== */
+        let audioCtx = null;
+        let rainSource = null;
+        let isRainOn = false;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playChime() {
+            try {
+                const ctx = ensureAudio();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(528, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.22, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 2.5);
+            } catch {
+                // Silencioso si el navegador restringe el audio
+            }
+        }
+
+        const rainToggleBtn = document.getElementById('rainToggleBtn');
+
+        function toggleRain() {
+            try {
+                const ctx = ensureAudio();
+                if (!isRainOn) {
+                    const bufferSize = ctx.sampleRate * 2;
+                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const output = buffer.getChannelData(0);
+                    let lastOut = 0;
+                    for (let i = 0; i < bufferSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        output[i] = (lastOut + 0.02 * white) / 1.02;
+                        lastOut = output[i];
+                        output[i] *= 0.85;
+                    }
+                    rainSource = ctx.createBufferSource();
+                    rainSource.buffer = buffer;
+                    rainSource.loop = true;
+
+                    const filter = ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 900;
+
+                    const gain = ctx.createGain();
+                    gain.gain.value = 0.25;
+
+                    rainSource.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ctx.destination);
+                    rainSource.start();
+
+                    isRainOn = true;
+                    rainToggleBtn.classList.add('active');
+                    rainToggleBtn.textContent = '🌧️ Sonido de lluvia: ON';
+                } else {
+                    if (rainSource) {
+                        rainSource.stop();
+                        rainSource.disconnect();
+                        rainSource = null;
+                    }
+                    isRainOn = false;
+                    rainToggleBtn.classList.remove('active');
+                    rainToggleBtn.textContent = '🌧️ Sonido de lluvia: OFF';
+                }
+            } catch {
+                showToast('No se pudo activar el audio');
+            }
+        }
+
+        rainToggleBtn.addEventListener('click', toggleRain);
+
+        /* ==========================================================
+           9. TEMPORIZADOR POMODORO CON PRESETS 15/25/45/60m
+           ========================================================== */
+        const PRESETS = {
+            read: [15, 25, 45, 60],
+            break: [5, 10]
+        };
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startPauseBtn = document.getElementById('startPauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const presetRow = document.getElementById('presetRow');
+        const modeBtns = document.querySelectorAll('.mode-btn');
+        const ringProgress = document.getElementById('timerRingProgress');
+
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
+        ringProgress.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+        ringProgress.style.strokeDashoffset = '0';
+
+        let currentMode = 'read';
+        let selectedMinutes = 25;
+        let totalSeconds = selectedMinutes * 60;
+        let remainingSeconds = totalSeconds;
+        let isRunning = false;
+        let intervalId = null;
+
+        function renderPresets() {
+            const list = PRESETS[currentMode];
+            presetRow.innerHTML = list.map((m) => `
+                <button type="button" class="preset-chip ${m === selectedMinutes ? 'active' : ''}" data-min="${m}">${m}m</button>
+            `).join('');
+
+            presetRow.querySelectorAll('.preset-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    selectedMinutes = parseInt(chip.dataset.min, 10);
+                    renderPresets();
+                    resetTimer();
+                });
+            });
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(remainingSeconds / 60);
+            const secs = remainingSeconds % 60;
+            timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const fraction = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
+            ringProgress.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - fraction)}`;
+
+            if (isRunning) {
+                timerStatus.textContent = currentMode === 'read' ? 'Leyendo…' : 'Descansando…';
+            } else if (remainingSeconds === totalSeconds) {
+                timerStatus.textContent = currentMode === 'read' ? 'Listo para leer' : 'Listo para descansar';
+            } else {
+                timerStatus.textContent = 'En pausa';
+            }
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            ensureAudio();
+            isRunning = true;
+            startPauseBtn.textContent = '⏸ Pausar';
+            updateTimerUI();
+
+            intervalId = setInterval(() => {
+                if (remainingSeconds > 0) {
+                    remainingSeconds--;
+                    if (currentMode === 'read') {
+                        state.bookSecondsRead = (state.bookSecondsRead || 0) + 1;
+                        if (state.bookSecondsRead % 10 === 0) saveState();
+                        renderBookTime();
+                    }
+                    updateTimerUI();
+                } else {
+                    completeTimer();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(intervalId);
+            intervalId = null;
+            startPauseBtn.textContent = '▶ Empezar';
+            saveState();
+            updateTimerUI();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            totalSeconds = selectedMinutes * 60;
+            remainingSeconds = totalSeconds;
+            updateTimerUI();
+        }
+
+        function completeTimer() {
+            pauseTimer();
+            playChime();
+            if (currentMode === 'read') {
+                updateStreak();
+                saveState();
+                showToast(`¡Sesión de ${selectedMinutes}m completada!`);
+            } else {
+                showToast('¡Descanso terminado! Volvamos al libro');
+            }
+            remainingSeconds = totalSeconds;
+            updateTimerUI();
+        }
+
+        startPauseBtn.addEventListener('click', () => {
+            if (isRunning) pauseTimer();
+            else startTimer();
+        });
+
+        resetBtn.addEventListener('click', resetTimer);
+
+        modeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                modeBtns.forEach((b) => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                currentMode = btn.dataset.mode;
+                selectedMinutes = currentMode === 'read' ? 25 : 5;
+                renderPresets();
+                resetTimer();
+            });
+        });
+
+        /* ==========================================================
+           10. TRACKER DEL LIBRO ACTUAL & BIBLIOTECA
+           ========================================================== */
+        const bookTitleInput = document.getElementById('bookTitle');
+        const bookAuthorInput = document.getElementById('bookAuthor');
+        const bookStartDateInput = document.getElementById('bookStartDate');
+        const currentPageInput = document.getElementById('currentPage');
+        const totalPagesInput = document.getElementById('totalPages');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressFill = document.getElementById('progressFill');
+        const bookTimeDisplay = document.getElementById('bookTimeDisplay');
+        const finishedList = document.getElementById('finishedList');
+        const finishedCount = document.getElementById('finishedCount');
+
+        function renderBookTime() {
+            bookTimeDisplay.textContent = formatDuration(state.bookSecondsRead || 0);
+        }
+
+        function renderBookTracker() {
+            bookTitleInput.value = state.bookTitle || '';
+            bookAuthorInput.value = state.bookAuthor || '';
+            bookStartDateInput.value = state.bookStartDate || todayISO();
+            currentPageInput.value = state.currentPage || 0;
+            totalPagesInput.value = state.totalPages || 300;
+
+            const total = Math.max(1, parseInt(state.totalPages, 10) || 1);
+            const current = Math.min(total, Math.max(0, parseInt(state.currentPage, 10) || 0));
+            const pct = Math.round((current / total) * 100);
+
+            progressPercent.textContent = `${pct}% leído`;
+            progressFill.style.width = `${pct}%`;
+            renderBookTime();
+        }
+
+        function adjustBookMinutes(deltaMinutes) {
+            const currentSecs = state.bookSecondsRead || 0;
+            state.bookSecondsRead = Math.max(0, currentSecs + deltaMinutes * 60);
+            if (deltaMinutes > 0) updateStreak();
+            saveState();
+            renderBookTime();
+            showToast(deltaMinutes > 0 ? `+${deltaMinutes}m sumados` : `${deltaMinutes}m ajustados`);
+        }
+
+        function renderFinishedBooks() {
+            finishedCount.textContent = state.finishedBooks.length;
+            if (state.finishedBooks.length === 0) {
+                finishedList.innerHTML = '<div class="empty-state">Todavía no guardaste libros terminados. ¡A disfrutar la lectura!</div>';
+                return;
+            }
+
+            finishedList.innerHTML = state.finishedBooks.map((book, idx) => `
+                <div class="finished-item">
+                    <div class="finished-info">
+                        <span class="finished-title">${escapeHtml(book.title)}</span>
+                        ${book.author ? `<span class="finished-author">${escapeHtml(book.author)}</span>` : ''}
+                        <div class="finished-meta">
+                            <span>${book.totalPages} págs</span>
+                            <span>·</span>
+                            <span>${escapeHtml(formatDisplayDate(book.finishDate))}</span>
+                            <span>·</span>
+                            <span class="finished-time-highlight">⏱ ${formatDuration(book.totalSeconds)}</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-delete" data-index="${idx}" title="Eliminar libro" aria-label="Eliminar libro">✕</button>
+                </div>
+            `).join('');
+
+            finishedList.querySelectorAll('.btn-delete').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const index = parseInt(btn.dataset.index, 10);
+                    state.finishedBooks.splice(index, 1);
+                    saveState();
+                    renderFinishedBooks();
+                    showToast('Libro eliminado');
+                });
+            });
+        }
+
+        bookTitleInput.addEventListener('input', (e) => {
+            state.bookTitle = e.target.value;
+            saveState();
+        });
+
+        bookAuthorInput.addEventListener('input', (e) => {
+            state.bookAuthor = e.target.value;
+            saveState();
+        });
+
+        bookStartDateInput.addEventListener('change', (e) => {
+            state.bookStartDate = e.target.value || todayISO();
+            saveState();
+        });
+
+        currentPageInput.addEventListener('input', (e) => {
+            state.currentPage = Math.max(0, parseInt(e.target.value, 10) || 0);
+            updateStreak();
+            saveState();
+            renderBookTracker();
+        });
+
+        totalPagesInput.addEventListener('input', (e) => {
+            state.totalPages = Math.max(1, parseInt(e.target.value, 10) || 1);
+            saveState();
+            renderBookTracker();
+        });
+
+        document.getElementById('add15Btn').addEventListener('click', () => adjustBookMinutes(15));
+        document.getElementById('add30Btn').addEventListener('click', () => adjustBookMinutes(30));
+        document.getElementById('sub15Btn').addEventListener('click', () => adjustBookMinutes(-15));
+
+        document.getElementById('finishBookBtn').addEventListener('click', () => {
+            const title = (state.bookTitle || '').trim();
+            if (!title) {
+                showToast('Escribí el título del libro primero');
+                bookTitleInput.focus();
+                return;
+            }
+
+            state.finishedBooks.unshift({
+                title,
+                author: (state.bookAuthor || '').trim(),
+                totalPages: Math.max(1, parseInt(state.totalPages, 10) || 1),
+                startDate: state.bookStartDate || todayISO(),
+                finishDate: todayISO(),
+                totalSeconds: state.bookSecondsRead || 0
+            });
+
+            state.bookTitle = '';
+            state.bookAuthor = '';
+            state.currentPage = 0;
+            state.bookSecondsRead = 0;
+            state.bookStartDate = todayISO();
+            updateStreak();
+            saveState();
+            renderBookTracker();
+            renderFinishedBooks();
+            showToast('¡Libro guardado en tu biblioteca!');
+        });
+
+        /* ==========================================================
+           11. INICIALIZACIÓN
+           ========================================================== */
+        applyTheme(activeThemeId, false);
+        renderGreeting();
+        renderPresets();
+        updateTimerUI();
+        renderBookTracker();
+        renderFinishedBooks();
+        checkOnboarding();
+    </script>
 </body>
 </html>
